@@ -49,14 +49,18 @@ def fetch_page(page: int, session=None, timeout: int = 30) -> list[dict]:
     return response.json().get("data", [])
 
 
-def fetch_jobs(max_pages: int = 3, session=None) -> list[Job]:
-    """Download up to max_pages pages and return each job once."""
+def fetch_raw_jobs(max_pages: int = 3, session=None) -> list[dict]:
+    """Download up to max_pages pages and return each raw job once, as the API sent it."""
     jobs = {}
     for page in range(1, max_pages + 1):
         raw_jobs = fetch_page(page, session=session)
         if not raw_jobs:
             break
         for raw in raw_jobs:
-            job = parse_job(raw)
-            jobs[job.job_id] = job  # same id again -> replaced, not added twice
+            jobs[raw["slug"]] = raw  # same slug again -> replaced, not added twice
     return list(jobs.values())
+
+
+def fetch_jobs(max_pages: int = 3, session=None) -> list[Job]:
+    """Download jobs and return them as clean Job objects."""
+    return [parse_job(raw) for raw in fetch_raw_jobs(max_pages, session=session)]
