@@ -45,6 +45,8 @@ def job_radar():
             jobs = arbeitnow.fetch_raw_jobs(max_pages=3)
         elif source == "ba":
             jobs = ba.fetch_raw_jobs()
+            failed = ba.add_descriptions(jobs)
+            print(f"[ba] descriptions: {len(jobs) - failed} ok, {failed} failed")
         else:
             raise ValueError(f"Unknown source: {source}")
 

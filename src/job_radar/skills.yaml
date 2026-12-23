@@ -1,0 +1,200 @@
+# Skills to look for in job ads.
+# patterns are regexes, matched case-insensitive as whole words (unless case_sensitive: true).
+# implies: if this skill is found, count these too (e.g. PySpark -> Spark).
+
+programming:
+  - {name: Python, patterns: ['python']}
+  - {name: SQL, patterns: ['sql']}
+  - {name: Java, patterns: ['java']}
+  - {name: Scala, patterns: ['scala']}
+  - {name: Go, case_sensitive: true, patterns: ['(?i:golang)', '(?<=[,/(]\s)Go(?=[\s,/)])', '(?<=[,/(])Go(?=[\s,/)])', '(?<=:\s)Go(?=\s?[,/])']}
+  - {name: R, case_sensitive: true, patterns: ['(?<=[,/(]\s)R(?=[\s,/)])', '(?<=[,/(])R(?=[\s,/)])', '(?<=:\s)R(?=\s?[,/])', '(?<=\sor\s)R(?=[\s,.)])']}
+  - {name: TypeScript, patterns: ['typescript']}
+  - {name: JavaScript, patterns: ['javascript', 'node\.?js']}
+  - {name: Bash / Shell, patterns: ['bash', 'shell[- ]scripting', 'unix shell']}
+
+databases:
+  - {name: PostgreSQL, implies: [SQL], patterns: ['postgre(?:s|sql)?']}
+  - {name: MySQL, implies: [SQL], patterns: ['mysql', 'mariadb']}
+  - {name: SQL Server, implies: [SQL], patterns: ['sql server', 'mssql', 'ms sql', 't-?sql']}
+  - {name: Oracle, implies: [SQL], patterns: ['oracle(?: database| db)?', 'pl/sql']}
+  - {name: NoSQL, patterns: ['nosql']}
+  - {name: MongoDB, implies: [NoSQL], patterns: ['mongo(?:db)?']}
+  - {name: Cassandra, implies: [NoSQL], patterns: ['cassandra']}
+  - {name: Redis, patterns: ['redis']}
+  - {name: Elasticsearch, patterns: ['elastic ?search', 'opensearch', 'elk stack']}
+  - {name: DynamoDB, implies: [NoSQL, AWS], patterns: ['dynamo ?db']}
+  - {name: Neo4j / Graph DBs, patterns: ['neo4j', 'graph databases?', 'cypher']}
+
+cloud:
+  - {name: AWS, patterns: ['aws', 'amazon web services']}
+  - {name: Azure, patterns: ['azure', 'microsoft azure']}
+  - {name: GCP, patterns: ['gcp', 'google cloud(?: platform)?']}
+
+aws:
+  - {name: S3, implies: [AWS], patterns: ['(?:amazon |aws )?s3']}
+  - {name: Redshift, implies: [AWS], patterns: ['redshift']}
+  - {name: AWS Glue, implies: [AWS], patterns: ['aws glue', 'glue (?:jobs?|catalog|etl)']}
+  - {name: EMR, implies: [AWS], patterns: ['emr', 'elastic mapreduce']}
+  - {name: AWS Lambda, implies: [AWS], patterns: ['(?:aws|amazon) lambda']}
+  - {name: Kinesis, implies: [AWS], patterns: ['kinesis']}
+  - {name: Athena, implies: [AWS], patterns: ['athena']}
+  - {name: SageMaker, implies: [AWS], patterns: ['sage ?maker']}
+  - {name: Bedrock, implies: [AWS, LLMs], patterns: ['(?:amazon|aws) bedrock', 'bedrock(?= (?:api|models?|agents?|knowledge))']}
+
+azure:
+  - {name: Azure Data Factory, implies: [Azure], patterns: ['azure data factory', 'adf', 'data factory']}
+  - {name: Synapse, implies: [Azure], patterns: ['synapse(?: analytics)?']}
+  - {name: Azure Data Lake, implies: [Azure, Data Lake / Lakehouse], patterns: ['adls(?: ?gen ?2)?', 'azure data lake(?: storage)?']}
+  - {name: Azure ML, implies: [Azure, Machine Learning], patterns: ['azure ml', 'azure machine learning']}
+  - {name: Azure OpenAI, implies: [Azure, LLMs], patterns: ['azure openai(?: service)?']}
+  - {name: Cosmos DB, implies: [Azure, NoSQL], patterns: ['cosmos ?db']}
+  - {name: Microsoft Fabric, patterns: ['microsoft fabric', 'ms fabric', 'fabric (?:lakehouse|warehouse|data factory|notebooks?)']}
+
+gcp:
+  - {name: BigQuery, implies: [GCP], patterns: ['big ?query']}
+  - {name: Dataflow, implies: [GCP], patterns: ['(?:google |gcp )?dataflow']}
+  - {name: Vertex AI, implies: [GCP, Machine Learning], patterns: ['vertex(?: ai)?']}
+  - {name: Pub/Sub, implies: [GCP], patterns: ['pub/sub', 'pubsub']}
+  - {name: Cloud Composer, implies: [GCP, Airflow], patterns: ['cloud composer']}
+
+platforms:
+  - {name: Snowflake, patterns: ['snowflake(?! schema)']}
+  - {name: Databricks, patterns: ['databricks']}
+  - {name: Delta Lake, patterns: ['delta lake', 'delta tables?']}
+  - {name: Apache Iceberg, patterns: ['(?:apache )?iceberg']}
+  - {name: ClickHouse, patterns: ['clickhouse']}
+  - {name: DuckDB, patterns: ['duckdb']}
+
+processing:
+  - {name: Spark, patterns: ['(?:apache )?spark(?: sql| streaming)?']}
+  - {name: PySpark, implies: [Spark, Python], patterns: ['pyspark']}
+  - {name: Hadoop, patterns: ['hadoop', 'hdfs', 'mapreduce']}
+  - {name: Hive, patterns: ['hive(?:ql)?']}
+  - {name: Flink, implies: [Stream Processing], patterns: ['(?:apache )?flink']}
+  - {name: Kafka, implies: [Stream Processing], patterns: ['(?:apache )?kafka', 'confluent']}
+  - {name: Pandas, implies: [Python], patterns: ['pandas']}
+  - {name: Polars, implies: [Python], patterns: ['polars']}
+  - {name: Trino / Presto, patterns: ['trino', 'presto']}
+
+orchestration:
+  - {name: Airflow, patterns: ['(?:apache )?airflow', 'mwaa']}
+  - {name: dbt, patterns: ['dbt(?: core| cloud)?', 'data build tool']}
+  - {name: Dagster, patterns: ['dagster']}
+  - {name: Prefect, patterns: ['prefect']}
+  - {name: NiFi, patterns: ['(?:apache )?nifi']}
+  - {name: Fivetran, patterns: ['fivetran']}
+  - {name: Airbyte, patterns: ['airbyte']}
+  - {name: Informatica, patterns: ['informatica']}
+  - {name: Talend, patterns: ['talend']}
+  - {name: SSIS, patterns: ['ssis']}
+
+data_concepts:
+  - {name: ETL / ELT, patterns: ['etl', 'elt', 'extract,? transform,? (?:and )?load', 'data ?pipelines?', 'datenpipelines?']}
+  - {name: Data Modeling, patterns: ['data model(?:l)?ing', 'dimensional model(?:l)?ing', 'star schema', 'snowflake schema', 'kimball', 'datenmodellierung']}
+  - {name: Data Vault, implies: [Data Modeling], patterns: ['data vault(?: 2\.0)?']}
+  - {name: Data Warehousing, patterns: ['data ?warehous(?:e|es|ing)', 'dwh']}
+  - {name: Data Lake / Lakehouse, patterns: ['data ?lakes?', 'lakehouses?', 'medallion(?: architecture)?']}
+  - {name: Stream Processing, patterns: ['stream(?:ing)? processing', 'real[- ]time (?:data|processing|streaming|pipelines?)', 'event[- ]driven', 'streaming data']}
+  - {name: CDC, patterns: ['change data capture', 'cdc', 'debezium']}
+  - {name: Data Quality, patterns: ['data quality', 'datenqualität', 'great expectations', 'soda core', 'data validation', 'data observability']}
+  - {name: Data Governance, patterns: ['data governance', 'data catalog(?:ue)?', 'data lineage', 'unity catalog', 'collibra', 'purview']}
+  - {name: Data Mesh, patterns: ['data mesh']}
+  - {name: Big Data, patterns: ['big data']}
+
+devops:
+  - {name: Docker, patterns: ['docker', 'containeri[sz](?:ation|ed)']}
+  - {name: Kubernetes, patterns: ['kubernetes', 'k8s', 'aks', 'eks', 'gke', 'openshift', 'helm']}
+  - {name: Terraform, implies: [Infrastructure as Code], patterns: ['terraform', 'opentofu']}
+  - {name: Infrastructure as Code, patterns: ['infrastructure as code', 'iac', 'bicep', 'cloudformation', 'pulumi']}
+  - {name: CI/CD, patterns: ['ci/cd', 'ci ?cd', 'continuous (?:integration|delivery|deployment)', 'devops']}
+  - {name: GitHub Actions, implies: [CI/CD, Git], patterns: ['github actions']}
+  - {name: GitLab CI, implies: [CI/CD, Git], patterns: ['gitlab[- ]ci']}
+  - {name: Jenkins, implies: [CI/CD], patterns: ['jenkins']}
+  - {name: Git, patterns: ['git', 'github', 'gitlab', 'bitbucket', 'version control']}
+  - {name: Linux, patterns: ['linux', 'unix']}
+  - {name: Automated Testing, patterns: ['unit[- ]tests?', 'unit[- ]testing', 'pytest', 'test[- ]driven', 'tdd', 'integration tests?']}
+  - {name: Monitoring / Observability, patterns: ['grafana', 'prometheus', 'datadog', 'opentelemetry', 'observability']}
+
+bi:
+  - {name: Power BI, patterns: ['power ?bi', 'dax']}
+  - {name: Tableau, patterns: ['tableau']}
+  - {name: Looker, patterns: ['looker(?: studio)?']}
+  - {name: Streamlit, implies: [Python], patterns: ['streamlit']}
+  - {name: Data Visualization, patterns: ['data visuali[sz]ation', 'dashboards?', 'datenvisualisierung']}
+
+machine_learning:
+  - {name: AI / KI, patterns: ['ai', 'ki', 'artificial intelligence', 'künstliche intelligenz']}
+  - {name: Machine Learning, implies: [AI / KI], patterns: ['machine learning', 'ml', 'maschinelles lernen']}
+  - {name: Deep Learning, implies: [Machine Learning], patterns: ['deep learning', 'neural networks?']}
+  - {name: scikit-learn, implies: [Machine Learning], patterns: ['scikit[- ]?learn', 'sklearn']}
+  - {name: XGBoost / LightGBM, implies: [Machine Learning], patterns: ['xgboost', 'lightgbm']}
+  - {name: PyTorch, implies: [Deep Learning], patterns: ['pytorch']}
+  - {name: TensorFlow, implies: [Deep Learning], patterns: ['tensorflow', 'keras']}
+  - {name: NLP, implies: [AI / KI], patterns: ['nlp', 'natural language processing']}
+  - {name: Computer Vision, implies: [AI / KI], patterns: ['computer vision', 'image recognition', 'object detection', 'opencv']}
+  - {name: MLOps, implies: [Machine Learning], patterns: ['mlops', 'model deployment', 'model monitoring']}
+  - {name: MLflow, implies: [MLOps], patterns: ['mlflow']}
+  - {name: Statistics, patterns: ['statistics', 'statistical', 'statistik']}
+  - {name: Time Series Forecasting, patterns: ['time[- ]series', 'forecasting']}
+
+generative_ai:
+  - {name: LLMs, implies: [AI / KI], patterns: ['llms?', 'large language models?', 'gpt(?:-?\d(?:\.\d)?o?)?', 'chatgpt', 'foundation models?', 'sprachmodelle?']}
+  - {name: Generative AI, implies: [AI / KI], patterns: ['generative ai', 'gen ?ai', 'generative ki']}
+  - {name: RAG, implies: [LLMs], patterns: ['rag', 'retrieval[- ]augmented generation']}
+  - {name: Vector Databases, patterns: ['vector (?:databases?|stores?|db|search)', 'vektordatenbank\w*', 'pinecone', 'weaviate', 'qdrant', 'milvus', 'chroma(?:db)?', 'pgvector', 'faiss']}
+  - {name: Embeddings, patterns: ['embeddings?', 'semantic search']}
+  - {name: Prompt Engineering, implies: [LLMs], patterns: ['prompt engineering', 'prompting', 'prompt design', 'context engineering']}
+  - {name: AI Agents, implies: [LLMs], patterns: ['ai agents?', 'agentic', 'multi[- ]agent', 'autonomous agents?', 'crewai', 'autogen', 'tool calling', 'function calling']}
+  - {name: LangChain, implies: [LLMs], patterns: ['langchain']}
+  - {name: LangGraph, implies: [AI Agents], patterns: ['langgraph']}
+  - {name: LlamaIndex, implies: [LLMs], patterns: ['llama ?index']}
+  - {name: Hugging Face, implies: [AI / KI], patterns: ['hugging ?face', 'transformers library']}
+  - {name: Fine-tuning, implies: [LLMs], patterns: ['fine[- ]?tun(?:e|ed|ing)', 'lora', 'qlora', 'peft', 'rlhf']}
+  - {name: LLM Evaluation, implies: [LLMs], patterns: ['evals?', 'llm evaluation', 'ragas', 'llm[- ]as[- ]a[- ]judge']}
+  - {name: MCP, implies: [AI Agents], patterns: ['mcp', 'model context protocol']}
+  - {name: OpenAI API, implies: [LLMs], patterns: ['openai(?: api)?']}
+  - {name: Anthropic / Claude API, implies: [LLMs], patterns: ['anthropic', 'claude(?= (?:api|code|sonnet|opus|haiku|models?))']}
+  - {name: Local LLMs, implies: [LLMs], patterns: ['ollama', 'vllm', 'llama\.cpp', 'local llms?', 'self[- ]hosted (?:llms?|models)']}
+  - {name: LLMOps, implies: [LLMs], patterns: ['llmops', 'genaiops', 'llm observability', 'langsmith', 'langfuse']}
+  - {name: OCR / Document AI, patterns: ['ocr', 'optical character recognition', 'document ai', 'tesseract']}
+  - {name: AI Governance / EU AI Act, patterns: ['responsible ai', 'ai governance', 'eu ai act', 'ai act', 'guardrails']}
+
+backend:
+  - {name: FastAPI, implies: [Python], patterns: ['fastapi']}
+  - {name: Flask, implies: [Python], patterns: ['flask']}
+  - {name: Django, implies: [Python], patterns: ['django']}
+  - {name: REST APIs, patterns: ['rest(?:ful)?[- ]?(?:apis?|services)', 'restful', 'api[- ](?:development|integration|design)', 'schnittstellen']}
+  - {name: Microservices, patterns: ['micro ?services']}
+  - {name: GraphQL, patterns: ['graphql']}
+
+ways_of_working:
+  - {name: Agile / Scrum, patterns: ['agile', 'agil', 'scrum', 'kanban']}
+  - {name: Customer-facing / Consulting, patterns: ['stakeholder management', 'client[- ]facing', 'customer[- ]facing', 'kundenkontakt', 'consulting', 'beratung']}
+
+languages:
+  - name: German
+    patterns:
+      - 'german (?:language|skills|speaking|proficiency|knowledge)'
+      - 'german[- ]speaking'
+      - 'fluent (?:in )?german'
+      - 'business[- ]fluent german'
+      - '(?:good|very good|excellent|strong|native|basic) german'
+      - 'german \(?[abc][12]'
+      - '[abc][12] german'
+      - 'deutschkenntnisse'
+      - 'german\s*[:–-]\s*(?:basic|good|very good|fluent|native|business|[abc][12])'
+      - 'deutsch\s*[:–-]\s*(?:grundkenntnisse|gut|sehr gut|fließend|muttersprache|verhandlungssicher|[abc][12])'
+      - 'deutsch(?= (?:in wort und schrift|fließend|verhandlungssicher|\(?[abc][12]))'
+      - 'deutsch- und englischkenntnisse'
+      - '(?:fließend(?:e|es)?|sehr gute[ns]?|gute[ns]?|verhandlungssichere[ns]?|grundlegende[ns]?) deutsch(?:kenntnisse)?'
+  - name: English
+    patterns:
+      - 'english (?:language|skills|speaking|proficiency|knowledge)'
+      - 'english[- ]speaking'
+      - 'fluent (?:in )?english'
+      - '(?:good|very good|excellent|strong|business[- ]fluent) english'
+      - 'english \(?[abc][12]'
+      - 'englischkenntnisse'
+      - 'english\s*[:–-]\s*(?:basic|good|very good|fluent|native|business|[abc][12])'
+      - 'englisch'

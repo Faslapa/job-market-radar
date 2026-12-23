@@ -1,3 +1,6 @@
+import base64
+from urllib.parse import quote
+
 import pytest
 import requests
 
@@ -82,3 +85,44 @@ def test_search_page_raises_when_access_is_refused():
 
     with pytest.raises(requests.HTTPError):
         ba.search_page("Data Engineer", 1, session=session)
+
+
+class FakeDetailsSession:
+    """Pretends to be the details endpoint. descriptions = {refnr: text}; missing refnr -> HTTP 404."""
+
+    def __init__(self, descriptions):
+        self.descriptions = descriptions
+        self.urls = []
+
+    def get(self, url, headers=None, params=None, timeout=None):
+        self.urls.append(url)
+        for refnr, text in self.descriptions.items():
+            if url.endswith(quote(base64.b64encode(refnr.encode()).decode(), safe="")):
+                return FakeResponse({"stellenangebotsBeschreibung": text})
+        return FakeResponse({}, status_code=404)
+
+
+def test_fetch_description_uses_base64_id_on_v4():
+    session = FakeDetailsSession({"10001-1002716922-S": "Python und SQL"})
+
+    text = ba.fetch_description("10001-1002716922-S", session=session)
+
+    assert text == "Python und SQL"
+    assert session.urls[0].endswith("/pc/v4/jobdetails/MTAwMDEtMTAwMjcxNjkyMi1T")
+
+
+def test_add_descriptions_skips_single_failures():
+    jobs = [make_raw_job("a"), make_raw_job("b"), make_raw_job("missing")]
+    session = FakeDetailsSession({"a": "text a", "b": "text b"})
+
+    failed = ba.add_descriptions(jobs, session=session, pause=0)
+
+    assert failed == 1
+    assert [j.get("description") for j in jobs] == ["text a", "text b", None]
+
+
+def test_add_descriptions_raises_when_most_fail():
+    jobs = [make_raw_job("x"), make_raw_job("y")]
+
+    with pytest.raises(RuntimeError):
+        ba.add_descriptions(jobs, session=FakeDetailsSession({}), pause=0)

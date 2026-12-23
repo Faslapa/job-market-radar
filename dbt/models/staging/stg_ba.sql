@@ -14,6 +14,7 @@ renamed as (
         (payload ->> 'gehaltsspanneVon')::numeric                    as salary_from,
         (payload ->> 'gehaltsspanneBis')::numeric                    as salary_to,
         (payload ->> 'datumErsteVeroeffentlichung')::date            as posted_date,
+        payload ->> 'description'                                    as description,
         first_seen_at,
         last_seen_at
     from source
@@ -46,7 +47,7 @@ select
     case when salary_max_yearly between 20000 and 300000 then salary_max_yearly end  as salary_max_eur,
     posted_date,
     'https://www.arbeitsagentur.de/jobsuche/jobdetail/' || job_id    as url,
-    null::text                                                       as description,
+    description,
     first_seen_at,
     last_seen_at
 from salaries
