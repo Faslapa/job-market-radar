@@ -1,0 +1,13 @@
+name: job_radar
+version: "1.0.0"
+profile: job_radar
+
+model-paths: ["models"]
+test-paths: ["tests"]
+
+models:
+  job_radar:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

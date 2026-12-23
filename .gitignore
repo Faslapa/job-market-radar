@@ -1,5 +1,10 @@
 .env
+.venv/
 data/
 logs/
 __pycache__/
-.venv/.pytest_cache/
+.pytest_cache/
+dbt/target/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml

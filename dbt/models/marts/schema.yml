@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: jobs
+    description: "One row per job ad, both sources combined, duplicates across sites removed."
+    columns:
+      - name: job_key
+        description: "source:job_id, unique across sources"
+        data_tests:
+          - unique
+          - not_null
+      - name: source
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["arbeitnow", "ba"]
+      - name: title_clean
+        data_tests:
+          - not_null
+      - name: posted_date
+        data_tests:
+          - not_null
+
+  - name: stg_ba
+    columns:
+      - name: job_id
+        data_tests: [unique, not_null]
+
+  - name: stg_arbeitnow
+    columns:
+      - name: job_id
+        data_tests: [unique, not_null]
