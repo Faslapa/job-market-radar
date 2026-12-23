@@ -9,6 +9,7 @@ from airflow.providers.postgres.hooks.postgres import PostgresHook
 from airflow.sdk import dag, task
 
 from job_radar import arbeitnow, ba
+from airflow.providers.standard.operators.bash import BashOperator
 
 RAW_DIR = Path("/opt/airflow/data/raw")
 SOURCES = ["arbeitnow", "ba"]
@@ -75,10 +76,27 @@ def job_radar():
         if any(count == 0 for count in loaded):
             raise ValueError("A source loaded 0 jobs - is its API down?")
 
+        dbt_build = BashOperator(
+        task_id="dbt_build",
+        bash_command="cd /opt/airflow/dbt && /home/airflow/dbt_venv/bin/dbt build",
+        retries=0,
+    )
+
+        dbt_build = BashOperator(
+        task_id="dbt_build",
+        bash_command="cd /opt/airflow/dbt && /home/airflow/dbt_venv/bin/dbt build",
+        retries=0,
+    )
+
+    dbt_build = BashOperator(
+        task_id="dbt_build",
+        bash_command="cd /opt/airflow/dbt && /home/airflow/dbt_venv/bin/dbt build",
+        retries=0,
+    )
+
     batches = extract.expand(source=SOURCES)
     loaded = load_raw.expand(batch=batches)
     create_tables >> loaded
-    check_counts(loaded)
-
+    check_counts(loaded) >> dbt_build
 
 job_radar()

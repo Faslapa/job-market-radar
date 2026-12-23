@@ -1,5 +1,6 @@
 x-airflow-common: &airflow-common
-  image: apache/airflow:3.1.0
+  build: .
+  image: job-market-radar-airflow:latest
   env_file: .env
   environment: &airflow-env
     AIRFLOW__CORE__EXECUTOR: LocalExecutor
@@ -8,6 +9,8 @@ x-airflow-common: &airflow-common
     AIRFLOW__CORE__EXECUTION_API_SERVER_URL: http://airflow-apiserver:8080/execution/
     AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "true"
     PYTHONPATH: /opt/airflow/src
+    DBT_HOST: warehouse-db
+    DBT_PORT: "5432"
     AIRFLOW_CONN_WAREHOUSE: '{"conn_type": "postgres", "host": "warehouse-db", "port": 5432, "login": "${WAREHOUSE_USER}", "password": "${WAREHOUSE_PASSWORD}", "schema": "${WAREHOUSE_DB}"}'
   volumes:
     - ./dags:/opt/airflow/dags
@@ -15,6 +18,7 @@ x-airflow-common: &airflow-common
     - ./data:/opt/airflow/data
     - ./src:/opt/airflow/src
     - ./sql:/opt/airflow/sql
+    - ./dbt:/opt/airflow/dbt
   user: "${AIRFLOW_UID:-50000}:0"
   depends_on: &airflow-depends-on
     postgres:
